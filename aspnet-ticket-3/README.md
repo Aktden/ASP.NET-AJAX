@@ -58,12 +58,4 @@ flowchart TD
     F --> G["Консоль и requests.log"]
 ```
 
-**Для защиты.** В [`Program.cs`](Program.cs) логирование зарегистрировано первым, поэтому оно оборачивает обработчик исключений. Когда обработчик формирует ответ с кодом `500`, блок `finally` логирующего middleware считывает уже установленный статус. `ILogger` передаёт запись встроенному консольному и файловому провайдерам.
-
-| Файл | Роль |
-| --- | --- |
-| [`RequestLoggingMiddleware.cs`](Middleware/RequestLoggingMiddleware.cs) | Создаёт идентификатор запроса, замеряет время через `Stopwatch` и пишет итоговые поля в лог. |
-| [`GlobalExceptionMiddleware.cs`](Middleware/GlobalExceptionMiddleware.cs) | Перехватывает необработанное исключение и возвращает JSON со статусом `500`, если ответ ещё не начал отправляться. |
-| [`RequestFileLoggerProvider.cs`](Logging/RequestFileLoggerProvider.cs) | Добавляет записи о запросах в файл и синхронизирует запись при параллельных запросах. |
-
 [Условие билета](https://github.com/yaroslavrychikin-crypto/bileti/blob/main/asp.net.md) · [К списку проектов](../README.md)
